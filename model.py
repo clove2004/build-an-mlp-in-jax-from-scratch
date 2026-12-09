@@ -121,8 +121,15 @@ def cross_entropy_loss(logits, one_hot_targets):
     loss = jnp.sum(-one_hot_targets * log_soft, axis=-1)
     return jnp.mean(loss)
 
-# Step 15 - classification_accuracy (not yet solved)
-# TODO: implement
+# Step 15 - classification_accuracy
+import jax.numpy as jnp
+
+def classification_accuracy(logits, labels):
+    """Fraction of rows where argmax(logits) equals the integer label."""
+    # TODO: compute predicted classes from logits and compare to labels
+    y_pred = jnp.argmax(logits, axis=-1)
+    acc = jnp.mean(y_pred == labels)
+    return acc
 
 # Step 16 - loss_fn_of_params (not yet solved)
 # TODO: implement

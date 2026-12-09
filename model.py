@@ -149,8 +149,17 @@ def compute_param_grads(params, x, one_hot_targets):
     grad_fn = jax.grad(loss_fn_of_params, argnums=0)
     return grad_fn(params, x, one_hot_targets)
 
-# Step 18 - sgd_update_params (not yet solved)
-# TODO: implement
+# Step 18 - sgd_update_params
+import jax
+import jax.numpy as jnp
+
+def sgd_update_params(params, grads, learning_rate):
+    # TODO: apply one SGD step to every parameter using its gradient and a learning rate
+    new_params = [dict() for _ in range (len(params))]
+    for i in range (len(params)):
+        new_params[i]['W'] = params[i]['W'] - learning_rate * grads[i]['W']
+        new_params[i]['b'] = params[i]['b'] - learning_rate * grads[i]['b']
+    return new_params
 
 # Step 19 - training_step (not yet solved)
 # TODO: implement
